@@ -1,0 +1,215 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 主體漸層 -->
+    <radialGradient id="bodyGradient" cx="35%" cy="35%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F0F9FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F2FE;stop-opacity:0.9" />
+    </radialGradient>
+    
+    <!-- 光暈效果 -->
+    <radialGradient id="glowGradient" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#BAE6FD;stop-opacity:0" />
+    </radialGradient>
+    
+    <!-- 眼睛漸層 -->
+    <radialGradient id="eyeGradient" cx="40%" cy="40%">
+      <stop offset="0%" style="stop-color:#7DD3FC;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#0EA5E9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0369A1;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- 陰影 -->
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dx="0" dy="10" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge> 
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/> 
+      </feMerge>
+    </filter>
+    
+    <!-- 毛茸茸效果 -->
+    <filter id="fluffyEffect">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" />
+      <feGaussianBlur stdDeviation="0.5"/>
+    </filter>
+    
+    <!-- 發光效果 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 動畫 - 呼吸 -->
+    <animate id="breathe" attributeName="transform" 
+             type="scale" from="1" to="1.05" dur="2s" 
+             repeatCount="indefinite" additive="sum"/>
+  </defs>
+  
+  <!-- 背景光暈 -->
+  <ellipse cx="200" cy="220" rx="140" ry="120" 
+           fill="url(#glowGradient)" opacity="0.5">
+    <animate attributeName="ry" values="120;130;120" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="rx" values="140;150;140" dur="3s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- 主體 -->
+  <g filter="url(#softShadow)">
+    <!-- 身體主體 -->
+    <ellipse cx="200" cy="200" rx="120" ry="110" 
+             fill="url(#bodyGradient)" 
+             filter="url(#fluffyEffect)">
+      <animate attributeName="ry" values="110;115;110" dur="2s" repeatCount="indefinite"/>
+    </ellipse>
+    
+    <!-- 毛茸茸的邊緣點綴 -->
+    <circle cx="140" cy="150" r="25" fill="#F0F9FF" opacity="0.8" filter="url(#fluffyEffect)"/>
+    <circle cx="260" cy="150" r="25" fill="#F0F9FF" opacity="0.8" filter="url(#fluffyEffect)"/>
+    <circle cx="120" cy="200" r="30" fill="#F0F9FF" opacity="0.7" filter="url(#fluffyEffect)"/>
+    <circle cx="280" cy="200" r="30" fill="#F0F9FF" opacity="0.7" filter="url(#fluffyEffect)"/>
+    <circle cx="150" cy="250" r="28" fill="#E0F2FE" opacity="0.6" filter="url(#fluffyEffect)"/>
+    <circle cx="250" cy="250" r="28" fill="#E0F2FE" opacity="0.6" filter="url(#fluffyEffect)"/>
+    
+    <!-- 耳朵 -->
+    <g>
+      <!-- 左耳 -->
+      <ellipse cx="160" cy="120" rx="20" ry="35" 
+               fill="#F0F9FF" 
+               transform="rotate(-15 160 120)"
+               filter="url(#fluffyEffect)">
+        <animate attributeName="transform" 
+                 from="rotate(-15 160 120)" 
+                 to="rotate(-18 160 120)" 
+                 dur="2s" 
+                 repeatCount="indefinite" 
+                 direction="alternate"/>
+      </ellipse>
+      <ellipse cx="160" cy="125" rx="10" ry="18" 
+               fill="#FECACA" opacity="0.6"
+               transform="rotate(-15 160 125)">
+        <animate attributeName="transform" 
+                 from="rotate(-15 160 125)" 
+                 to="rotate(-18 160 125)" 
+                 dur="2s" 
+                 repeatCount="indefinite" 
+                 direction="alternate"/>
+      </ellipse>
+      
+      <!-- 右耳 -->
+      <ellipse cx="240" cy="120" rx="20" ry="35" 
+               fill="#F0F9FF" 
+               transform="rotate(15 240 120)"
+               filter="url(#fluffyEffect)">
+        <animate attributeName="transform" 
+                 from="rotate(15 240 120)" 
+                 to="rotate(18 240 120)" 
+                 dur="2s" 
+                 repeatCount="indefinite" 
+                 direction="alternate"/>
+      </ellipse>
+      <ellipse cx="240" cy="125" rx="10" ry="18" 
+               fill="#FECACA" opacity="0.6"
+               transform="rotate(15 240 125)">
+        <animate attributeName="transform" 
+                 from="rotate(15 240 125)" 
+                 to="rotate(18 240 125)" 
+                 dur="2s" 
+                 repeatCount="indefinite" 
+                 direction="alternate"/>
+      </ellipse>
+    </g>
+    
+    <!-- 臉部 -->
+    <g>
+      <!-- 眼睛底色 -->
+      <ellipse cx="170" cy="185" rx="22" ry="26" fill="white"/>
+      <ellipse cx="230" cy="185" rx="22" ry="26" fill="white"/>
+      
+      <!-- 眼睛主體 -->
+      <ellipse cx="170" cy="188" rx="18" ry="22" fill="url(#eyeGradient)">
+        <animate attributeName="ry" values="22;2;22" dur="3s" begin="0s" repeatCount="indefinite" keyTimes="0;0.05;0.1;1" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"/>
+      </ellipse>
+      <ellipse cx="230" cy="188" rx="18" ry="22" fill="url(#eyeGradient)">
+        <animate attributeName="ry" values="22;2;22" dur="3s" begin="0s" repeatCount="indefinite" keyTimes="0;0.05;0.1;1" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"/>
+      </ellipse>
+      
+      <!-- 瞳孔 -->
+      <circle cx="168" cy="185" r="8" fill="#0369A1"/>
+      <circle cx="228" cy="185" r="8" fill="#0369A1"/>
+      
+      <!-- 眼睛高光（星星） -->
+      <g filter="url(#glow)">
+        <circle cx="174" cy="180" r="5" fill="white" opacity="0.9"/>
+        <circle cx="234" cy="180" r="5" fill="white" opacity="0.9"/>
+        <circle cx="165" cy="188" r="3" fill="white" opacity="0.7"/>
+        <circle cx="225" cy="188" r="3" fill="white" opacity="0.7"/>
+      </g>
+      
+      <!-- 鼻子 -->
+      <path d="M 200 210 L 195 218 L 205 218 Z" fill="#FDA4AF"/>
+      
+      <!-- 嘴巴 -->
+      <path d="M 185 225 Q 200 232 215 225" 
+            stroke="#FCA5A5" 
+            stroke-width="2" 
+            fill="none" 
+            stroke-linecap="round"/>
+      
+      <!-- 鬍鬚 -->
+      <g stroke="#E0F2FE" stroke-width="1.5" opacity="0.6">
+        <line x1="140" y1="200" x2="100" y2="195"/>
+        <line x1="140" y1="210" x2="95" y2="215"/>
+        <line x1="140" y1="220" x2="100" y2="230"/>
+        <line x1="260" y1="200" x2="300" y2="195"/>
+        <line x1="260" y1="210" x2="305" y2="215"/>
+        <line x1="260" y1="220" x2="300" y2="230"/>
+      </g>
+    </g>
+    
+    <!-- 腮紅 -->
+    <ellipse cx="145" cy="210" rx="15" ry="10" fill="#FCA5A5" opacity="0.3"/>
+    <ellipse cx="255" cy="210" rx="15" ry="10" fill="#FCA5A5" opacity="0.3"/>
+  </g>
+  
+  <!-- 漂浮的泡泡 -->
+  <g opacity="0.6">
+    <circle cx="120" cy="100" r="8" fill="none" stroke="white" stroke-width="2">
+      <animate attributeName="cy" values="100;50;100" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="280" cy="120" r="6" fill="none" stroke="white" stroke-width="2">
+      <animate attributeName="cy" values="120;70;120" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="90" cy="180" r="10" fill="none" stroke="#BAE6FD" stroke-width="2">
+      <animate attributeName="cy" values="180;130;180" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="310" cy="200" r="7" fill="none" stroke="#BAE6FD" stroke-width="2">
+      <animate attributeName="cy" values="200;150;200" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 閃光 -->
+  <g opacity="0.4">
+    <circle cx="110" cy="140" r="2" fill="white">
+      <animate attributeName="opacity" values="0;0.8;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="290" cy="160" r="2" fill="white">
+      <animate attributeName="opacity" values="0;0.8;0" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="130" cy="280" r="2" fill="white">
+      <animate attributeName="opacity" values="0;0.8;0" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
